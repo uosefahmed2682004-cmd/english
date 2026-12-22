@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a14">
+<title>جمل ومحادثات يومية B1 | إنجليزي عام — المستوى المتوسط</title>
+<meta name="description" content="100 جملة إنجليزية بتتقال فعلًا في 10 مواقف يومية، و12 حوار قصير بمستوى B1، وتمارين تفاعلية على الجمل والحوارات والقواعد — مع النطق الصوتي لكل جملة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي عام">
+<link rel="stylesheet" href="css/app.css">
+<script src="data/dictionary.js" defer></script>
+<script src="data/phrases.js" defer></script>
+<script src="data/exercises.js" defer></script>
+<script src="js/app.js" defer></script>
+<style>
+  /* إضافات صغيرة خاصة بالصفحة دي فقط */
+  .dlg-head{display:flex;align-items:flex-start;gap:12px}
+  .dlg-head .card-icon{width:46px;height:46px;font-size:1.3rem;border-radius:14px}
+  .dlg-setting{color:#b6c4d9;font-size:.85rem;font-weight:600;margin:9px 0 0;line-height:1.7}
+  .dlg-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .d-line.speaking .d-bubble{outline:2px solid #38bdf8;outline-offset:2px;background:rgba(56,189,248,.13);box-shadow:0 0 0 4px rgba(56,189,248,.1)}
+  .dialogue-card.hide-ar .d-ar{display:none}
+  .q-pool{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .result-card{margin-top:16px;padding:18px 16px;border-radius:18px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.24);text-align:center}
+  .result-card .res-head{font-weight:900;color:#fff;font-size:.95rem}
+  .result-card .res-num{display:block;font-size:1.4rem;font-weight:900;color:#a7f3d0;margin:4px 0 2px}
+  .result-card .res-note{color:#cbd5e1;font-size:.88rem;font-weight:700;margin:2px 0 14px;line-height:1.8}
+  .session-empty{color:#93a4bd;font-weight:700;text-align:center;padding:18px 10px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" title="إنجليزي عام — المستوى المتوسط">
+      <span class="brand-mark" dir="ltr" style="font-weight:900;font-size:1.05rem;letter-spacing:-1px;color:#a7f3d0">Aa</span>
+      <span class="brand-text">
+        <strong>إنجليزي <em>عام</em></strong>
+        <small>المستوى المتوسط B1 · تعلّم كل يوم</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a class="nav-link" href="./">🏠 الرئيسية</a>
+      <a class="nav-link" href="stories.html">📖 قصص</a>
+      <a class="nav-link active" href="phrases.html">💬 جمل ومحادثات</a>
+      <a class="nav-link" href="reader.html">🎧 قارئ وإملاء</a>
+      <a class="nav-link pdf" href="./#pdfs">📄 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" style="padding-bottom:0">
+      <span class="eyebrow"><i></i> الإنجليزية اليومية · مستوى متوسط B1</span>
+      <h1>💬 جمل ومحادثات <em>بتتقال فعلًا</em></h1>
+      <p>100 جملة إنجليزية حقيقية في 10 مواقف من الحياة اليومية، و12 حوار قصير بين شخصين، وتمارين تفاعلية على الجمل والحوارات والقواعد. اسمع أي جملة، شوف ترجمتها، وبعدين حلّ التمارين واختبر نفسك.</p>
+      <div class="stats">
+        <span class="pill">💬 <b id="statSent">100</b> جملة</span>
+        <span class="pill">🗣️ <b id="statDlg">12</b> حوار</span>
+        <span class="pill">✍️ <b id="statEx">70</b> تمرين تفاعلي</span>
+        <span class="pill">🔊 نطق لكل جملة</span>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="أقسام الصفحة">
+      <button class="tab active" type="button" role="tab" id="tabPhrases" data-view="phrases" aria-selected="true" aria-controls="viewPhrases">💬 الجمل اليومية (100)</button>
+      <button class="tab" type="button" role="tab" id="tabDialogues" data-view="dialogues" aria-selected="false" aria-controls="viewDialogues">🗣️ الحوارات (12)</button>
+      <button class="tab" type="button" role="tab" id="tabExercises" data-view="exercises" aria-selected="false" aria-controls="viewExercises">✍️ التمارين (70)</button>
+    </div>
+
+    <!-- ===== 1) الجمل اليومية ===== -->
+    <section id="viewPhrases" role="tabpanel" aria-labelledby="tabPhrases">
+      <div class="phrases-layout">
+        <aside class="cat-side" id="catSide" aria-label="المواقف"></aside>
+        <div>
+          <div class="section-title">
+            <h2 id="catTitle">💬 الجمل اليومية</h2>
+            <span class="sub" id="catSub"></span>
+          </div>
+          <div class="phrase-list" id="phraseList"></div>
+          <div class="note">
+            <span>💡</span>
+            <div><b>طريقة الاستفادة:</b> اختار الموقف اللي محتاجه، اسمع الجملة (🔊)، وبعدين قولها بصوتك مرتين — مرة وإنت بتقراها ومرة من غير ما تبص. الجمل دي مستخدمة في الكلام الحقيقي مش في الكتب بس.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2) الحوارات ===== -->
+    <section id="viewDialogues" class="hidden" role="tabpanel" aria-labelledby="tabDialogues">
+      <div class="section-title" style="padding-top:20px">
+        <h2>🗣️ حوارات قصيرة بين شخصين</h2>
+        <span class="sub" id="dlgSub"></span>
+      </div>
+      <div class="grid" id="dialogueGrid" style="padding-top:0"></div>
+      <div class="note blue">
+        <span>🎧</span>
+        <div>دوس «🔊 اسمع الحوار كله» تسمع السطور بالترتيب مع تظليل السطر اللي بيتكلم دلوقتي. ولو الترجمة العربية بتشتتك، دوس «👁️ إخفاء الترجمة» وجرّب تفهم من الإنجليزي الأول.</div>
+      </div>
+    </section>
+
+    <!-- ===== 3) التمارين ===== -->
+    <section id="viewExercises" class="hidden" role="tabpanel" aria-labelledby="tabExercises">
+      <div class="section-title" style="padding-top:20px">
+        <h2>✍️ تمارين على الجمل والحوارات والقواعد</h2>
+        <span class="sub" id="exSub"></span>
+      </div>
+      <div class="chips" id="exChips" style="margin-bottom:16px"></div>
+
+      <div class="quiz-box" id="sessionBox">
+        <h3 id="sessTitle">✍️ جلسة تمارين — 10 أسئلة</h3>
+        <p class="hint" id="sessHint">10 أسئلة عشوائية. كل سؤال بيتقفل بعد أول إجابة، فخد وقتك وفكّر قبل ما تختار.</p>
+        <div class="quiz-progress"><i id="sessBar"></i></div>
+        <div class="quiz-score" id="sessScore">جاوبت 0 من 10</div>
+        <div id="qList"></div>
+        <div id="sessionResult" class="hidden"></div>
+      </div>
+
+      <div class="note gold">
+        <span>🏆</span>
+        <div>أفضل نتيجة بتتسجل على جهازك، وهتلاقيها في الصفحة الرئيسية. لو غلطت في سؤال، اقرأ الشرح اللي تحته — الشرح هو اللي بيثبّت المعلومة مش الدرجة.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© إنجليزي عام B1 — قصص، جمل، حوارات، وقارئ وإملاء</div>
+    <div class="footer-links">
+      <a href="./">🏠 الرئيسية</a>
+      <a href="stories.html">📖 قصص</a>
+      <a href="reader.html">🎧 قارئ وإملاء</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var P = window.ENG_PHRASES || { categories: [], dialogues: [] };
+  var EX = window.ENG_EXERCISES || { phrase: [], dialogue: [], grammar: [] };
+  var $ = ENG.$, $$ = ENG.$$;
+  var AR_RE = /[\u0600-\u06FF]/;
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function hasArabic(s) { return AR_RE.test(String(s || '')); }
+
+  /* ===================== النطق / التبويبات ===================== */
+
+  var VIEWS = { phrases: '#viewPhrases', dialogues: '#viewDialogues', exercises: '#viewExercises' };
+  var currentView = 'phrases';
+  var exercisesBooted = false;
+
+  function resetDialogueButtons() {
+    dialoguePlayBtns.forEach(function (b) {
+      b.dataset.playing = '0';
+      b.textContent = '🔊 اسمع الحوار كله';
+      b.classList.remove('active');
+    });
+  }
+  function clearLineHighlights() {
+    $$('.d-line.speaking').forEach(function (l) { l.classList.remove('speaking'); });
+  }
+  function clearSpeechUi() {
+    ENG.TTS.stop();
+    $$('.speak-btn.speaking').forEach(function (b) { b.classList.remove('speaking'); });
+    clearLineHighlights();
+    resetDialogueButtons();
+  }
+
+  function setView(name) {
+    if (!VIEWS[name]) name = 'phrases';
+    clearSpeechUi();
+    currentView = name;
+    Object.keys(VIEWS).forEach(function (k) {
+      var sec = $(VIEWS[k]);
+      if (sec) sec.classList.toggle('hidden', k !== name);
+    });
+    $$('.tabs .tab').forEach(function (t) {
+      var on = t.getAttribute('data-view') === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    try {
+      var target = name === 'phrases' ? (location.pathname + location.search) : ('#' + name);
+      history.replaceState(null, '', target);
+    } catch (e) {}
+    if (name === 'exercises' && !exercisesBooted) {
+      exercisesBooted = true;
+      startSession(currentPool);
+    }
+  }
+
+  $$('.tabs .tab').forEach(function (t) {
+    t.addEventListener('click', function () { setView(t.getAttribute('data-view')); });
+  });
+
+  /* ===================== 1) الجمل اليومية ===================== */
+
+  var cats = Array.isArray(P.categories) ? P.categories : [];
+  var currentCat = cats.length ? cats[0].id : 'all';
+
+  function buildCatSide() {
+    var side = $('#catSide');
+    side.innerHTML = '';
+    var totalItems = cats.reduce(function (s, c) { return s + ((c.items || []).length); }, 0);
+
+    var allBtn = el('button', 'cat-btn');
+    allBtn.type = 'button';
+    allBtn.setAttribute('data-cat', 'all');
+    allBtn.innerHTML = '<span>🗂️ الكل</span><small>' + totalItems + '</small>';
+    allBtn.addEventListener('click', function () { selectCat('all'); });
+    side.appendChild(allBtn);
+
+    cats.forEach(function (c) {
+      var b = el('button', 'cat-btn');
+      b.type = 'button';
+      b.setAttribute('data-cat', c.id);
+      b.innerHTML = '<span>' + ENG.esc(c.icon || '') + ' ' + ENG.esc(c.title || '') + '</span><small>' + ((c.items || []).length) + '</small>';
+      b.addEventListener('click', function () { selectCat(c.id); });
+      side.appendChild(b);
+    });
+  }
+
+  function selectCat(id) {
+    clearSpeechUi();
+    currentCat = id;
+    $$('.cat-side .cat-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-cat') === id);
+    });
+    renderPhrases();
+  }
+
+  function renderPhrases() {
+    var list = $('#phraseList');
+    list.innerHTML = '';
+    var items = [];
+    var label = 'الجمل اليومية';
+    var icon = '💬';
+
+    if (currentCat === 'all') {
+      cats.forEach(function (c) { items = items.concat(c.items || []); });
+      label = 'كل الجمل اليومية';
+      icon = '🗂️';
+    } else {
+      var cat = null;
+      cats.forEach(function (c) { if (c.id === currentCat) cat = c; });
+      if (!cat && cats.length) { cat = cats[0]; currentCat = cat.id; }
+      if (cat) { items = cat.items || []; label = cat.title || label; icon = cat.icon || icon; }
+    }
+
+    $('#catTitle').textContent = icon + ' ' + label;
+    $('#catSub').textContent = items.length + ' جملة · دوس 🔊 تسمع النطق';
+
+    if (!items.length) {
+      list.appendChild(el('div', 'session-empty', 'مفيش جمل في القسم ده.'));
+      return;
+    }
+
+    items.forEach(function (it, i) {
+      var row = el('div', 'phrase-item');
+
+      var num = el('div', 'phrase-num');
+      num.textContent = String(i + 1);
+
+      var body = el('div', 'phrase-body');
+      var en = el('div', 'phrase-en');
+      en.dir = 'ltr'; en.lang = 'en';
+      en.textContent = it.en || '';
+      var ar = el('div', 'phrase-ar');
+      ar.textContent = it.ar || '';
+      body.appendChild(en);
+      body.appendChild(ar);
+
+      var tools = el('div', 'phrase-tools');
+      var sp = el('button', 'speak-btn');
+      sp.type = 'button';
+      sp.title = 'اسمع الجملة';
+      sp.setAttribute('aria-label', 'اسمع الجملة: ' + (it.en || ''));
+      sp.textContent = '🔊';
+      sp.addEventListener('click', function () {
+        clearLineHighlights();
+        resetDialogueButtons();
+        ENG.speakButton(sp, it.en || '', { rate: 0.92 });
+      });
+      tools.appendChild(sp);
+
+      row.appendChild(num);
+      row.appendChild(body);
+      row.appendChild(tools);
+      list.appendChild(row);
+    });
+  }
+
+  /* ===================== 2) الحوارات ===================== */
+
+  var dialoguePlayBtns = [];
+  var ROLE_AR = {
+    'Barista': 'باريستا',
+    'You': 'إنت',
+    'Tourist': 'سائح',
+    'Local': 'محلي',
+    'Agent': 'الموظفة',
+    'Guest': 'الضيف',
+    'Receptionist': 'الاستقبال',
+    'Shop assistant': 'البائع',
+    'Customer': 'العميل',
+    'Patient': 'المريض',
+    'Doctor': 'الدكتور',
+    'Sara': 'سارة',
+    'Manager': 'المدير',
+    'Nour': 'نور',
+    'Friend A': 'صاحبك',
+    'Friend B': 'صاحبك',
+    'Waiter': 'الويتر',
+    'Hana': 'هانا',
+    'Youssef': 'يوسف',
+    'Employee': 'الموظف'
+  };
+  function roleAr(who) {
+    var k = String(who || '').trim();
+    return ROLE_AR[k] || k || '—';
+  }
+
+  function buildDialogues() {
+    var grid = $('#dialogueGrid');
+    grid.innerHTML = '';
+    dialoguePlayBtns = [];
+    var dialogues = Array.isArray(P.dialogues) ? P.dialogues : [];
+    $('#dlgSub').textContent = dialogues.length + ' حوار · كل حوار 8 سطور';
+
+    if (!dialogues.length) {
+      grid.appendChild(el('div', 'session-empty', 'مفيش حوارات متاحة دلوقتي.'));
+      return;
+    }
+
+    dialogues.forEach(function (d) {
+      var card = el('div', 'dialogue-card');
+      card.setAttribute('data-dlg', d.id || '');
+
+      /* --- رأس الكارت --- */
+      var head = el('div', 'dlg-head');
+      var iconBox = el('div', 'card-icon');
+      iconBox.textContent = d.icon || '🗣️';
+      var titleBox = el('div', 'card-title');
+      var h3 = el('h3');
+      h3.textContent = d.titleAr || '';
+      var enTitle = document.createElement('small');
+      enTitle.dir = 'ltr';
+      enTitle.textContent = d.titleEn || '';
+      titleBox.appendChild(h3);
+      titleBox.appendChild(enTitle);
+      head.appendChild(iconBox);
+      head.appendChild(titleBox);
+      card.appendChild(head);
+
+      var setting = el('p', 'dlg-setting');
+      setting.textContent = d.settingAr || '';
+      card.appendChild(setting);
+
+      var meta = el('div', 'dlg-meta');
+      meta.appendChild(el('span', 'badge green', 'B1'));
+      meta.appendChild(el('span', 'badge', '🗣️ ' + ((d.lines || []).length) + ' سطور'));
+      card.appendChild(meta);
+
+      /* --- السطور --- */
+      var linesBox = el('div', 'dialogue-lines');
+      var lineEls = [];
+      (d.lines || []).forEach(function (line, li) {
+        var dl = el('div', 'd-line' + (li % 2 === 1 ? ' b' : ''));
+
+        var who = el('div', 'who');
+        who.textContent = roleAr(line.who);
+        who.title = line.who || '';
+
+        var bubble = el('div', 'd-bubble');
+        var sp = el('button', 'speak-btn');
+        sp.type = 'button';
+        sp.title = 'اسمع السطر';
+        sp.setAttribute('aria-label', 'اسمع السطر بالإنجليزي');
+        sp.textContent = '🔊';
+        sp.addEventListener('click', function () {
+          clearSpeechUi();
+          ENG.speakButton(sp, line.en || '', { rate: 0.92 });
+        });
+
+        var en = el('div', 'd-en');
+        en.dir = 'ltr'; en.lang = 'en';
+        en.textContent = line.en || '';
+
+        var ar = el('div', 'd-ar');
+        ar.textContent = line.ar || '';
+
+        bubble.appendChild(sp);
+        bubble.appendChild(en);
+        bubble.appendChild(ar);
+
+        dl.appendChild(who);
+        dl.appendChild(bubble);
+        linesBox.appendChild(dl);
+        lineEls.push(dl);
+      });
+      card.appendChild(linesBox);
+
+      /* --- أدوات الحوار --- */
+      var tools = el('div', 'd-tools');
+
+      var play = el('button', 'btn primary sm');
+      play.type = 'button';
+      play.dataset.playing = '0';
+      play.textContent = '🔊 اسمع الحوار كله';
+      play.addEventListener('click', function () {
+        if (play.dataset.playing === '1') { clearSpeechUi(); return; }
+        clearSpeechUi();
+        if (!ENG.TTS.supported) { ENG.toast('النطق مش متاح على المتصفح ده'); return; }
+        play.dataset.playing = '1';
+        play.textContent = '⏹️ إيقاف الحوار';
+        play.classList.add('active');
+        ENG.TTS.speakQueue((d.lines || []).map(function (l) { return l.en || ''; }), {
+          rate: 0.92,
+          onItem: function (i) {
+            clearLineHighlights();
+            if (i < 0) return;
+            var node = lineEls[i];
+            if (!node) return;
+            node.classList.add('speaking');
+            try { node.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { node.scrollIntoView(); }
+          },
+          onDone: function () {
+            clearLineHighlights();
+            play.dataset.playing = '0';
+            play.textContent = '🔊 اسمع الحوار كله';
+            play.classList.remove('active');
+          },
+          onUnsupported: function () {
+            ENG.toast('النطق مش متاح على المتصفح ده');
+            play.dataset.playing = '0';
+            play.textContent = '🔊 اسمع الحوار كله';
+            play.classList.remove('active');
+          }
+        });
+      });
+      dialoguePlayBtns.push(play);
+
+      var eye = el('button', 'btn sm ghost');
+      eye.type = 'button';
+      eye.textContent = '👁️ إخفاء الترجمة';
+      eye.setAttribute('aria-pressed', 'false');
+      eye.addEventListener('click', function () {
+        var hidden = card.classList.toggle('hide-ar');
+        eye.textContent = hidden ? '👁️ إظهار الترجمة' : '👁️ إخفاء الترجمة';
+        eye.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      });
+
+      tools.appendChild(play);
+      tools.appendChild(eye);
+      card.appendChild(tools);
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ===================== 3) التمارين ===================== */
+
+  var POOLS = { all: [], phrase: [], dialogue: [], grammar: [] };
+  var POOL_LABEL = { all: 'كل الأقسام', phrase: 'الجمل', dialogue: 'الحوارات', grammar: 'القواعد' };
+  var CHIP_LABEL = { all: '🗂️ الكل', phrase: '💬 جمل', dialogue: '🗣️ حوارات', grammar: '📝 قواعد' };
+  var POOL_BADGE = { phrase: ['جمل', 'badge green'], dialogue: ['حوار', 'badge'], grammar: ['قواعد', 'badge violet'] };
+  var currentPool = 'all';
+  var session = null;
+
+  function buildPools() {
+    var phrase = (EX.phrase || []).map(function (x) { return Object.assign({}, x, { pool: 'phrase' }); });
+
+    var gaps = (P.dialogues || []).filter(function (d) { return d && d.gap; }).map(function (d) {
+      return {
+        type: 'mcq',
+        q: 'أكمل الحوار: ' + d.gap.prompt,
+        options: d.gap.options || [],
+        a: d.gap.a,
+        why: d.gap.why || '',
+        pool: 'dialogue',
+        badge: 'حوار: ' + (d.titleAr || '')
+      };
+    });
+
+    var dialogue = gaps.concat((EX.dialogue || []).map(function (x) { return Object.assign({}, x, { pool: 'dialogue' }); }));
+    var grammar = (EX.grammar || []).map(function (x) { return Object.assign({}, x, { pool: 'grammar' }); });
+
+    POOLS = {
+      phrase: phrase,
+      dialogue: dialogue,
+      grammar: grammar,
+      all: phrase.concat(dialogue, grammar)
+    };
+  }
+
+  function buildChips() {
+    var box = $('#exChips');
+    box.innerHTML = '';
+    ['all', 'phrase', 'dialogue', 'grammar'].forEach(function (k) {
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('data-pool', k);
+      b.textContent = CHIP_LABEL[k] + ' (' + (POOLS[k] || []).length + ')';
+      b.classList.toggle('active', k === currentPool);
+      b.addEventListener('click', function () {
+        currentPool = k;
+        $$('#exChips .chip').forEach(function (c) {
+          c.classList.toggle('active', c.getAttribute('data-pool') === k);
+        });
+        startSession(k);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function startSession(poolKey) {
+    var pool = POOLS[poolKey] || [];
+    if (!pool.length) { ENG.toast('مفيش أسئلة في القسم ده'); return; }
+    clearSpeechUi();
+    var picked = ENG.shuffle(pool).slice(0, 10);
+    session = { pool: poolKey, items: picked, answered: 0, correct: 0, done: false };
+    renderSession();
+  }
+
+  function renderSession() {
+    var qList = $('#qList');
+    qList.innerHTML = '';
+    var total = session.items.length;
+
+    $('#sessTitle').textContent = '✍️ جلسة تمارين — ' + total + ' أسئلة';
+    $('#sessHint').textContent = 'أسئلة عشوائية من ' + (POOL_LABEL[session.pool] || 'كل الأقسام') + '. كل سؤال بيتقفل بعد أول إجابة، فخد وقتك وفكّر قبل ما تختار.';
+    $('#sessBar').style.width = '0%';
+    $('#sessScore').textContent = 'جاوبت 0 من ' + total;
+
+    var res = $('#sessionResult');
+    res.className = 'hidden';
+    res.innerHTML = '';
+
+    if (!total) {
+      qList.appendChild(el('div', 'session-empty', 'مفيش أسئلة متاحة دلوقتي.'));
+      return;
+    }
+
+    session.items.forEach(function (item, i) {
+      var node;
+      if (item.type === 'order') node = buildOrderItem(item, i + 1);
+      else if (item.type === 'fill') node = buildFillItem(item, i + 1);
+      else node = buildMcqItem(item, i + 1);
+      qList.appendChild(node);
+    });
+  }
+
+  function onAnswered(ok) {
+    if (!session || session.done) return;
+    session.answered++;
+    if (ok) session.correct++;
+    var total = session.items.length;
+    $('#sessBar').style.width = Math.round(session.answered / total * 100) + '%';
+    $('#sessScore').textContent = 'جاوبت ' + session.answered + ' من ' + total +
+      (session.answered >= total ? ' — نتيجتك: ' + session.correct + '/' + total : '');
+    if (session.answered >= total) finishSession();
+  }
+
+  function finishSession() {
+    if (!session || session.done) return;
+    session.done = true;
+    var total = session.items.length;
+    var correct = session.correct;
+    var poolKey = session.pool;
+    var pct = total ? Math.round(correct / total * 100) : 0;
+
+    var prev = ENG.store.get('eng_phrase_best', null);
+    if (!prev || !prev.total || correct > (prev.correct || 0)) {
+      ENG.store.set('eng_phrase_best', {
+        correct: correct,
+        total: total,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+    }
+
+    var msg;
+    if (pct >= 90) msg = 'جامد جدًا! إنت شبه جاهز تستخدم الجمل دي في كلامك اليومي.';
+    else if (pct >= 70) msg = 'كويس جدًا! باقي شوية تدريب صغير وتوصل للمستوى اللي عايزه.';
+    else if (pct >= 50) msg = 'مش وحش! راجع الجمل والحوارات اللي غلطت فيها وجرّب تاني.';
+    else msg = 'متقلقش، دي أول خطوة. راجع الجمل بصوت عالي وجرّب جلسة تانية — هتلاقي فرق كبير.';
+
+    var box = $('#sessionResult');
+    box.className = 'result-card';
+    box.innerHTML =
+      '<div class="res-head">نتيجتك في الجلسة دي</div>' +
+      '<span class="res-num">' + correct + ' من ' + total + ' (' + pct + '%)</span>' +
+      '<div class="res-note">' + ENG.esc(msg) + '</div>' +
+      '<button class="btn primary" type="button" id="newSessionBtn">🔄 جلسة جديدة</button>';
+    box.querySelector('#newSessionBtn').addEventListener('click', function () {
+      startSession(poolKey);
+    });
+    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { box.scrollIntoView(); }
+  }
+
+  function poolBadge(item) {
+    var box = el('div', 'q-pool');
+    var info = POOL_BADGE[item.pool];
+    if (info) {
+      var b = el('span', info[1]);
+      b.textContent = info[0];
+      box.appendChild(b);
+    }
+    if (item.badge) {
+      var b2 = el('span', 'badge gold');
+      b2.textContent = item.badge;
+      box.appendChild(b2);
+    }
+    if (!box.children.length) box.style.marginBottom = '0';
+    return box;
+  }
+
+  function buildMcqItem(item, n) {
+    var wrap = el('div', 'q-item');
+    wrap.appendChild(poolBadge(item));
+
+    var q = el('div', 'q-title' + (hasArabic(item.q) ? ' ar' : ''));
+    q.innerHTML = '<span class="q-num">' + n + '</span>' +
+      ENG.esc(item.q).replace(/___/g, '<span style="color:#fbbf24">___</span>');
+    wrap.appendChild(q);
+
+    var arr = (item.options || []).map(function (txt, i) { return { txt: txt, ok: i === item.a }; });
+    arr = ENG.shuffle(arr);
+
+    var grid = el('div', 'opts');
+    grid.setAttribute('role', 'group');
+    var btns = [];
+    var fb = el('div', 'feedback hidden');
+
+    arr.forEach(function (o, oi) {
+      var b = el('button', 'opt');
+      b.type = 'button';
+      b.setAttribute('dir', 'auto');
+      b.style.textAlign = 'start';
+      b.innerHTML = '<span class="key">' + 'ABCD'[oi] + '</span><span>' + ENG.esc(o.txt) + '</span>';
+      b.addEventListener('click', function () {
+        if (wrap.dataset.done) return;
+        wrap.dataset.done = '1';
+        btns.forEach(function (x) {
+          x.classList.add('locked');
+          if (x._ok) x.classList.add('correct');
+        });
+        var ok = !!o.ok;
+        if (ok) {
+          b.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = '✅ إجابة صحيحة! ' + (item.why || '');
+        } else {
+          b.classList.add('wrong');
+          fb.className = 'feedback no';
+          fb.textContent = '❌ إجابة غلط — الصح: ' + ((item.options || [])[item.a] || '') + '. ' + (item.why || '');
+        }
+        fb.classList.remove('hidden');
+        onAnswered(ok);
+      });
+      b._ok = o.ok;
+      btns.push(b);
+      grid.appendChild(b);
+    });
+
+    wrap.appendChild(grid);
+    wrap.appendChild(fb);
+    return wrap;
+  }
+
+  function buildOrderItem(item, n) {
+    var wrap = el('div', 'q-item');
+    wrap.appendChild(poolBadge(item));
+
+    var q = el('div', 'q-title ar');
+    q.innerHTML = '<span class="q-num">' + n + '</span>' + ENG.esc(item.q || 'رتّب الكلمات لتكوين جملة صحيحة');
+    wrap.appendChild(q);
+
+    var words = String(item.answer || '').split(/\s+/).filter(Boolean);
+    var target = words.join(' ');
+    var scrambled = ENG.shuffle(words);
+    if (words.length > 1) {
+      var guard = 0;
+      while (scrambled.join(' ') === target && guard < 10) { scrambled = ENG.shuffle(words); guard++; }
+      if (scrambled.join(' ') === target) scrambled = words.slice().reverse();
+      if (scrambled.join(' ') === target) scrambled = words.slice(1).concat(words.slice(0, 1));
+    }
+
+    var area = el('div', 'order-area');
+    var ans = el('div', 'order-answer');
+    ans.setAttribute('aria-label', 'الجملة اللي بتكوّنها');
+    var bank = el('div', 'order-bank');
+    var chips = [];
+
+    scrambled.forEach(function (w) {
+      var c = el('button', 'word-chip');
+      c.type = 'button';
+      c.textContent = w;
+      c.addEventListener('click', function () {
+        if (wrap.dataset.done) return;
+        if (c.parentNode === bank) {
+          ans.appendChild(c);
+          c.classList.add('in-answer');
+        } else {
+          bank.appendChild(c);
+          c.classList.remove('in-answer');
+        }
+      });
+      chips.push(c);
+      bank.appendChild(c);
+    });
+
+    area.appendChild(ans);
+    area.appendChild(bank);
+    wrap.appendChild(area);
+
+    var row = el('div', 'controls');
+    var check = el('button', 'btn primary sm');
+    check.type = 'button';
+    check.textContent = '✅ تحقق';
+    var reset = el('button', 'btn sm ghost');
+    reset.type = 'button';
+    reset.textContent = '🔄 إعادة';
+    row.appendChild(check);
+    row.appendChild(reset);
+    wrap.appendChild(row);
+
+    var fb = el('div', 'feedback hidden');
+    wrap.appendChild(fb);
+
+    reset.addEventListener('click', function () {
+      if (wrap.dataset.done) return;
+      chips.forEach(function (c) {
+        bank.appendChild(c);
+        c.classList.remove('in-answer');
+      });
+      area.classList.remove('ok', 'no');
+    });
+
+    check.addEventListener('click', function () {
+      if (wrap.dataset.done) return;
+      var picked = Array.prototype.map.call(ans.children, function (c) { return c.textContent; }).join(' ');
+      if (!picked.trim()) { ENG.toast('رتّب الكلمات الأول بعدين اضغط تحقق'); return; }
+      wrap.dataset.done = '1';
+      var ok = ENG.normTokens(picked).join(' ') === ENG.normTokens(item.answer).join(' ');
+      area.classList.add(ok ? 'ok' : 'no');
+      chips.forEach(function (c) { c.disabled = true; });
+      reset.disabled = true;
+      reset.classList.add('hidden');
+      check.disabled = true;
+      fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      if (ok) fb.textContent = '✅ ترتيب صحيح! ' + (item.ar || '');
+      else fb.textContent = '❌ الترتيب الصح: ' + (item.answer || '') + (item.ar ? ' — ' + item.ar : '');
+      onAnswered(ok);
+    });
+
+    return wrap;
+  }
+
+  function buildFillItem(item, n) {
+    var wrap = el('div', 'q-item');
+    wrap.appendChild(poolBadge(item));
+
+    var q = el('div', 'q-title ar');
+    q.innerHTML = '<span class="q-num">' + n + '</span>' + ENG.esc(item.q || 'أكمل الجملة الناقصة بكلمة واحدة صحيحة إملائيًا');
+    wrap.appendChild(q);
+
+    var sent = el('div', 'fill-sentence');
+    sent.dir = 'ltr';
+    sent.lang = 'en';
+    sent.innerHTML = ENG.esc(item.s || '').replace(/___/g, '<span class="blank">____</span>');
+    wrap.appendChild(sent);
+
+    var row = el('div', 'fill-row');
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.dir = 'ltr';
+    input.lang = 'en';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'اكتب الكلمة هنا…';
+    input.setAttribute('aria-label', 'اكتب الكلمة الناقصة');
+
+    var btn = el('button', 'btn primary sm');
+    btn.type = 'button';
+    btn.textContent = '✅ تحقق';
+
+    row.appendChild(input);
+    row.appendChild(btn);
+    wrap.appendChild(row);
+
+    var fb = el('div', 'feedback hidden');
+    wrap.appendChild(fb);
+
+    function norm(s) {
+      return String(s || '').toLowerCase().trim()
+        .replace(/[’]/g, "'")
+        .replace(/[.!?،,]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function check() {
+      if (wrap.dataset.done) return;
+      var val = norm(input.value);
+      if (!val) { ENG.toast('اكتب إجابة الأول'); return; }
+      wrap.dataset.done = '1';
+      var accept = [item.answer].concat(item.accept || []).map(norm);
+      var ok = accept.indexOf(val) >= 0;
+      input.disabled = true;
+      btn.disabled = true;
+      fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      fb.textContent = ok
+        ? ('✅ صح! ' + item.answer + ' — ' + (item.why || ''))
+        : ('❌ الإجابة الصحيحة: ' + item.answer + '. ' + (item.why || ''));
+      onAnswered(ok);
+    }
+
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); check(); }
+    });
+
+    return wrap;
+  }
+
+  /* ===================== التشغيل ===================== */
+
+  buildPools();
+  buildCatSide();
+  selectCat(currentCat);
+  buildDialogues();
+  buildChips();
+
+  var totalSentences = cats.reduce(function (s, c) { return s + ((c.items || []).length); }, 0);
+  var totalDialogues = (P.dialogues || []).length;
+  var totalExercises = POOLS.all.length;
+
+  $('#statSent').textContent = totalSentences;
+  $('#statDlg').textContent = totalDialogues;
+  $('#statEx').textContent = totalExercises;
+  $('#tabPhrases').textContent = '💬 الجمل اليومية (' + totalSentences + ')';
+  $('#tabDialogues').textContent = '🗣️ الحوارات (' + totalDialogues + ')';
+  $('#tabExercises').textContent = '✍️ التمارين (' + totalExercises + ')';
+  $('#exSub').textContent = totalExercises + ' سؤال: ' + POOLS.phrase.length + ' جمل، ' + POOLS.dialogue.length + ' حوار، ' + POOLS.grammar.length + ' قواعد';
+
+  window.addEventListener('pagehide', function () { ENG.TTS.stop(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ENG.TTS.stop(); });
+
+  var h = String(location.hash || '').replace(/^#/, '');
+  if (h === 'dialogues' || h === 'exercises' || h === 'phrases') setView(h);
+  else setView('phrases');
+});
+</script>
+</body>
+</html>

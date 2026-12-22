@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a14">
+<title>قارئ ونطق وإملاء | إنجليزي عام — المستوى المتوسط</title>
+<meta name="description" content="قارئ إنجليزي حر: الصق أي نص واسمعه جملة جملة، اضغط على أي كلمة تعرف معناها وتسمع نطقها، وتمرّن إملاء بتصحيح فوري، واحفظ الكلمات الصعبة في «كلماتي».">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي عام">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .controls .select{max-width:100%}
+  #readerVoice{flex:1 1 200px;min-width:0}
+  .btn.speaking{outline:2px solid var(--green);outline-offset:1px}
+  .reading-area .passage{overflow-wrap:break-word}
+  .myword .en{word-break:break-word}
+  .myword .ex{font-size:.78rem;opacity:.78;margin-top:3px;font-weight:600}
+  .dict-answer .lbl{display:inline-block;direction:rtl;unicode-bidi:isolate;color:#94a3b8;font-weight:800;margin-inline-end:6px}
+  #dictCount{white-space:normal;line-height:1.7}
+  #dictCount:empty{display:none}
+  @media (max-width:520px){.controls .btn{flex:1 1 auto}}
+</style>
+<script src="data/dictionary.js" defer></script>
+<script src="data/stories.js" defer></script>
+<script src="data/phrases.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" title="إنجليزي عام — المستوى المتوسط">
+      <span class="brand-mark" dir="ltr" style="font-weight:900;font-size:1.05rem;letter-spacing:-1px;color:#a7f3d0">Aa</span>
+      <span class="brand-text">
+        <strong>إنجليزي <em>عام</em></strong>
+        <small>المستوى المتوسط B1 · تعلّم كل يوم</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a class="nav-link" href="./">🏠 الرئيسية</a>
+      <a class="nav-link" href="stories.html">📖 قصص</a>
+      <a class="nav-link" href="phrases.html">💬 جمل ومحادثات</a>
+      <a class="nav-link active" href="reader.html">🎧 قارئ وإملاء</a>
+      <a class="nav-link pdf" href="./#pdfs">📄 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="hero" style="padding-top:34px;padding-bottom:4px">
+      <span class="eyebrow"><i></i> اقرا · اسمع · اكتب · احفظ</span>
+      <h1>🎧 قارئ ونطق <em>وإملاء</em></h1>
+      <p>الصق أي نص إنجليزي واسمعه جملة جملة بصوت جهازك، اضغط على أي كلمة تشوف معناها فورًا، وتمرّن إملاء بتصحيح فوري يوريك كل كلمة كتبتها صح أو غلط. وكل كلمة تعجبك احفظها في «كلماتي».</p>
+      <div class="stats">
+        <span class="pill">📖 الصق أي نص</span>
+        <span class="pill">🔊 نطق الكلمات والجمل</span>
+        <span class="pill">🎤 إملاء بتصحيح فوري</span>
+        <span class="pill">⭐ كلماتي المحفوظة</span>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="أقسام القارئ">
+      <button type="button" class="tab active" id="tabBtnReader" role="tab" aria-selected="true" aria-controls="tabReader">📖 القارئ</button>
+      <button type="button" class="tab" id="tabBtnDictation" role="tab" aria-selected="false" aria-controls="tabDictation">🎧 الإملاء</button>
+      <button type="button" class="tab" id="tabBtnWords" role="tab" aria-selected="false" aria-controls="tabWords">⭐ كلماتي (0)</button>
+    </div>
+
+    <!-- ===== القارئ ===== -->
+    <section id="tabReader" class="reader-grid" role="tabpanel" aria-labelledby="tabBtnReader">
+      <div class="panel">
+        <h2>📖 اقرأ أي نص إنجليزي</h2>
+        <p class="hint">الصق أي نص إنجليزي عندك (مقال، إيميل، فقرة من كتاب…) أو اختار قصة أو حوار جاهز من القائمة، وبعدين اضغط «اعرض النص». النص بيتحفظ عندك تلقائيًا، فتلاقيه موجود لما ترجع تاني.</p>
+        <textarea id="readerInput" class="ta" placeholder="Paste any English text here..." spellcheck="false" dir="ltr" lang="en" aria-label="النص الإنجليزي"></textarea>
+        <div class="controls">
+          <button type="button" class="btn primary" id="btnLoadText">📖 اعرض النص</button>
+          <button type="button" class="btn ghost" id="btnClearText">🧹 مسح</button>
+          <select id="sampleSelect" class="select" aria-label="اختار نص جاهز">
+            <option value="">— أو اختار نص جاهز —</option>
+            <optgroup label="📖 قصص" id="optStories"></optgroup>
+            <optgroup label="🗣️ حوارات" id="optDialogues"></optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🎧 اسمع النص <span class="badge" id="voiceBadge">صوت الجهاز</span></h2>
+        <p class="hint">«اقرأ النص» بيقرا كل الجمل بالترتيب ويلوّن الجملة اللي بتتقرا، أو دوس على جملة واحدة تسمعها لوحدها. غيّر السرعة أو الصوت من الاختيارات اللي تحت.</p>
+        <div class="controls">
+          <button type="button" class="btn primary" id="btnReadAll">🔊 اقرأ النص</button>
+          <button type="button" class="btn" id="btnStopRead">⏹️ وقف</button>
+          <select id="readerRate" class="select" aria-label="سرعة القراءة">
+            <option value="0.7">🐢 بطيء (0.7)</option>
+            <option value="0.85">🚶 متوسط (0.85)</option>
+            <option value="0.9">🙂 مريح (0.9)</option>
+            <option value="1">⚡ عادي (1)</option>
+            <option value="1.15">🚀 أسرع (1.15)</option>
+          </select>
+          <select id="readerVoice" class="select" aria-label="صوت القراءة"></select>
+        </div>
+        <div class="rd-note" id="readerMeta"></div>
+        <div id="readingArea" class="reading-area empty">لسه مفيش نص — الصق نص إنجليزي أو اختار قصة جاهزة من فوق 👆</div>
+      </div>
+
+      <div class="note blue">
+        <span>💡</span>
+        <div><b>مهم تعرفه:</b> اضغط على أي كلمة إنجليزية في النص تشوف معناها وتسمع نطقها، ومن الشيت اللي هيظهر تقدر تضيفها لكلماتي ⭐. القاموس المحلي فيه معظم الكلمات الشائعة، والكلمات اللي مش موجودة بيترجمها أونلاين لو فيه إنترنت. الصوت بيستخدم صوت الموبايل/الكمبيوتر نفسه، فلو مش سامع حاجة اتأكد إن صوت الوسائط مفتوح وإن المتصفح مسموح له بالصوت.</div>
+      </div>
+    </section>
+
+    <!-- ===== الإملاء ===== -->
+    <section id="tabDictation" class="reader-grid hidden" role="tabpanel" aria-labelledby="tabBtnDictation">
+      <div class="panel dict-card">
+        <h2>🎧 إملاء — اسمع الجملة واكتبها</h2>
+        <p class="hint">اختار بنك الجمل، اضغط «اسمع الجملة» (أو «اسمع ببطء»)، اكتب اللي سمعته، وبعدين اضغط «صحّح». الكلمات بتتلوّن: <b style="color:#6ee7b7">أخضر = صح</b>، <b style="color:#fecdd3">أحمر = غلط أو زيادة</b>، <b style="color:#fde68a">أصفر متقطّع = كلمة ناقصة</b>.</p>
+
+        <div class="chips bank-chips" id="dictBanks" role="group" aria-label="بنوك الجمل">
+          <button type="button" class="chip active" data-bank="daily">💬 جمل يومية</button>
+          <button type="button" class="chip" data-bank="dialogues">🗣️ حوارات</button>
+          <button type="button" class="chip" data-bank="stories">📖 قصص</button>
+          <button type="button" class="chip" data-bank="custom">📝 نصي</button>
+        </div>
+
+        <div style="margin:2px 0 2px"><span class="badge" id="dictCount">الجملة 1</span></div>
+
+        <div class="dict-controls">
+          <button type="button" class="btn primary" id="btnDictPlay">🔊 اسمع الجملة</button>
+          <button type="button" class="btn" id="btnDictSlow">🐢 اسمع ببطء</button>
+          <button type="button" class="btn cyan" id="btnDictCheck">✅ صحّح</button>
+          <button type="button" class="btn ghost sm" id="btnDictReveal">👁️ اعرض الإجابة</button>
+          <button type="button" class="btn violet" id="btnDictNext">➡️ الجملة التالية</button>
+        </div>
+
+        <textarea id="dictInput" class="dict-input" placeholder="اكتب اللي سمعته بالإنجليزي هنا…" spellcheck="false" dir="ltr" lang="en" aria-label="اكتب الجملة اللي سمعتها"></textarea>
+        <div id="dictDiff" class="diff" aria-live="polite"></div>
+        <div id="dictResult" class="dict-result hidden" role="status"></div>
+        <div id="dictAnswer" class="dict-answer hidden"></div>
+        <div class="dict-stats" id="dictStats"></div>
+        <div class="quiz-score" id="dictScore" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- ===== كلماتي ===== -->
+    <section id="tabWords" class="reader-grid hidden" role="tabpanel" aria-labelledby="tabBtnWords">
+      <div class="panel">
+        <h2>⭐ كلماتي المحفوظة</h2>
+        <p class="hint">أي كلمة بتضغط عليها في «القارئ» أو في أي قصة وتختار «أضف لكلماتي» هتلاقيها هنا مع معناها. اضغط 🔊 تسمع النطق، أو 🗑 تمسحها من القائمة.</p>
+        <div id="wordsList"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© إنجليزي عام B1 — قصص، جمل، حوارات، وقارئ وإملاء</div>
+    <div class="footer-links">
+      <a href="./">🏠 الرئيسية</a>
+      <a href="stories.html">📖 قصص</a>
+      <a href="phrases.html">💬 جمل ومحادثات</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = ENG.$, $$ = ENG.$$;
+  var STORIES = window.ENG_STORIES || [];
+  var PHRASES = window.ENG_PHRASES || { categories: [], dialogues: [] };
+
+  /* ---------- elements ---------- */
+  var tabReader = $('#tabReader'), tabDictation = $('#tabDictation'), tabWords = $('#tabWords');
+  var tabBtnReader = $('#tabBtnReader'), tabBtnDictation = $('#tabBtnDictation'), tabBtnWords = $('#tabBtnWords');
+  var tabButtons = { reader: tabBtnReader, dictation: tabBtnDictation, words: tabBtnWords };
+  var tabPanels = { reader: tabReader, dictation: tabDictation, words: tabWords };
+
+  var readerInput = $('#readerInput'), sampleSelect = $('#sampleSelect');
+  var btnLoadText = $('#btnLoadText'), btnClearText = $('#btnClearText');
+  var btnReadAll = $('#btnReadAll'), btnStopRead = $('#btnStopRead');
+  var readerRate = $('#readerRate'), readerVoice = $('#readerVoice'), voiceBadge = $('#voiceBadge');
+  var readingArea = $('#readingArea'), readerMeta = $('#readerMeta');
+
+  var dictBanks = $('#dictBanks'), dictCount = $('#dictCount'), dictInput = $('#dictInput');
+  var btnDictPlay = $('#btnDictPlay'), btnDictSlow = $('#btnDictSlow'), btnDictCheck = $('#btnDictCheck');
+  var btnDictReveal = $('#btnDictReveal'), btnDictNext = $('#btnDictNext');
+  var dictDiff = $('#dictDiff'), dictResult = $('#dictResult'), dictAnswer = $('#dictAnswer');
+  var dictStats = $('#dictStats'), dictScore = $('#dictScore');
+
+  var wordsList = $('#wordsList');
+
+  /* ---------- state ---------- */
+  var readerSentences = [];
+  var playing = false;
+
+  var banks = {};
+  var activeBank = 'daily';
+  var currentSentence = '';
+  var lastIndex = -1;
+  var dictChecked = false;
+  var dictNo = 0;
+
+  /* ---------- small helpers ---------- */
+  function getRate() { return Number(readerRate.value) || 0.9; }
+  function getVoiceURI() { return readerVoice.value || undefined; }
+
+  function uniq(arr) {
+    var seen = {};
+    return arr.filter(function (x) {
+      var k = String(x || '').trim().toLowerCase();
+      if (!k || seen[k]) return false;
+      seen[k] = 1;
+      return true;
+    });
+  }
+
+  function countWords(text) {
+    var m = String(text || '').match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g);
+    return m ? m.length : 0;
+  }
+
+  function sentLabel(n) {
+    if (n === 1) return 'جملة واحدة';
+    if (n === 2) return 'جملتين';
+    if (n >= 3 && n <= 10) return n + ' جمل';
+    return n + ' جملة';
+  }
+
+  function sentWord(n) { return (n >= 3 && n <= 10) ? 'جمل' : 'جملة'; }
+
+  function clearMarks() {
+    $$('#readingArea .sent').forEach(function (el) { el.classList.remove('reading', 'done'); });
+  }
+
+  function stopReader() {
+    ENG.TTS.stop();
+    playing = false;
+    clearMarks();
+    btnReadAll.textContent = '🔊 اقرأ النص';
+    btnReadAll.classList.remove('active');
+  }
+
+  /* ================= READER ================= */
+  function loadText(raw, opts) {
+    opts = opts || {};
+    var text = String(raw || '').replace(/\r/g, '').trim();
+    if (!text) { ENG.toast('اكتب أو الصق نص إنجليزي الأول'); return false; }
+
+    stopReader();
+
+    var paras = text.split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var sentences = [];
+    var html = '';
+
+    paras.forEach(function (par) {
+      var sents = ENG.splitSentences(par);
+      if (!sents.length) return;
+      var parts = sents.map(function (s) {
+        var idx = sentences.length;
+        sentences.push(s);
+        return '<span class="sent" data-sent="' + idx + '">' + ENG.renderEnglish(s) + '</span>';
+      });
+      html += '<p>' + parts.join(' ') + '</p>';
+    });
+
+    if (!sentences.length) {
+      ENG.toast('مقدرتش ألاقي جمل إنجليزية في النص ده');
+      return false;
+    }
+
+    readerSentences = sentences;
+    readingArea.classList.remove('empty');
+    readingArea.innerHTML = '<div class="passage" dir="ltr" lang="en">' + html + '</div>';
+    readerMeta.textContent = 'النص: ' + countWords(text) + ' كلمة · ' + sentLabel(sentences.length);
+
+    try { ENG.store.set('eng_reader_text', text); } catch (e) {}
+
+    if (!opts.silent) ENG.toast('جاهز — اضغط 🔊 اقرأ النص أو دوس على أي جملة');
+    return true;
+  }
+
+  function clearReader() {
+    stopReader();
+    readerInput.value = '';
+    readerSentences = [];
+    sampleSelect.value = '';
+    readingArea.classList.add('empty');
+    readingArea.textContent = 'لسه مفيش نص — الصق نص إنجليزي أو اختار قصة جاهزة من فوق 👆';
+    readerMeta.textContent = '';
+    try { ENG.store.set('eng_reader_text', ''); } catch (e) {}
+    ENG.toast('اتمسح النص');
+  }
+
+  function playAll() {
+    if (playing) { stopReader(); return; }
+    if (!readerSentences.length) { ENG.toast('لسه مفيش نص — اعرض نص الأول'); return; }
+    if (!ENG.TTS.supported) { ENG.toast('النطق مش متاح على المتصفح ده'); return; }
+
+    playing = true;
+    btnReadAll.textContent = '⏹️ إيقاف القراءة';
+    btnReadAll.classList.add('active');
+
+    ENG.TTS.speakQueue(readerSentences, {
+      rate: getRate(),
+      voiceURI: getVoiceURI(),
+      onItem: function (i) {
+        $$('#readingArea .sent').forEach(function (el) {
+          el.classList.remove('reading');
+          var n = Number(el.getAttribute('data-sent'));
+          if (i >= 0 && n < i) el.classList.add('done');
+          else el.classList.remove('done');
+        });
+        if (i < 0) return;
+        var cur = readingArea.querySelector('.sent[data-sent="' + i + '"]');
+        if (cur) {
+          cur.classList.add('reading');
+          try { cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { cur.scrollIntoView(); }
+        }
+      },
+      onDone: function () {
+        playing = false;
+        clearMarks();
+        btnReadAll.textContent = '🔊 اقرأ النص';
+        btnReadAll.classList.remove('active');
+      },
+      onUnsupported: function () {
+        playing = false;
+        clearMarks();
+        btnReadAll.textContent = '🔊 اقرأ النص';
+        btnReadAll.classList.remove('active');
+        ENG.toast('النطق مش متاح على المتصفح ده');
+      }
+    });
+  }
+
+  function speakSentence(el) {
+    var i = Number(el.getAttribute('data-sent'));
+    var text = readerSentences[i];
+    if (!text) return;
+    if (!ENG.TTS.supported) { ENG.toast('النطق مش متاح على المتصفح ده'); return; }
+
+    if (playing) {
+      playing = false;
+      btnReadAll.textContent = '🔊 اقرأ النص';
+      btnReadAll.classList.remove('active');
+    }
+    ENG.TTS.stop();
+    clearMarks();
+    el.classList.add('reading');
+    ENG.TTS.speak(text, {
+      rate: getRate(),
+      voiceURI: getVoiceURI(),
+      onDone: function () { el.classList.remove('reading'); },
+      onUnsupported: function () { el.classList.remove('reading'); ENG.toast('النطق مش متاح على المتصفح ده'); }
+    });
+  }
+
+  /* reader events */
+  btnLoadText.addEventListener('click', function () { loadText(readerInput.value); });
+  btnClearText.addEventListener('click', clearReader);
+  btnReadAll.addEventListener('click', playAll);
+  btnStopRead.addEventListener('click', function () { stopReader(); });
+
+  sampleSelect.addEventListener('change', function () {
+    var v = this.value;
+    if (!v) return;
+    var text = '';
+
+    if (v.indexOf('story:') === 0) {
+      var sid = v.slice(6);
+      var st = STORIES.filter(function (x) { return x.id === sid; })[0];
+      if (st) text = (st.paragraphs || []).join('\n\n');
+    } else if (v.indexOf('dialogue:') === 0) {
+      var did = v.slice(9);
+      var d = (PHRASES.dialogues || []).filter(function (x) { return x.id === did; })[0];
+      if (d) text = (d.lines || []).map(function (l) { return l.who + ': ' + l.en; }).join('\n');
+    }
+
+    if (!text) { ENG.toast('مقدرتش أحمّل النص ده'); return; }
+    readerInput.value = text;
+    loadText(text);
+  });
+
+  readingArea.addEventListener('click', function (e) {
+    var w = e.target.closest ? e.target.closest('.w') : null;
+    if (w) {
+      // app.js opens the word sheet; make sure our playback state doesn't get stuck
+      if (playing) {
+        playing = false;
+        btnReadAll.textContent = '🔊 اقرأ النص';
+        btnReadAll.classList.remove('active');
+        clearMarks();
+      }
+      return;
+    }
+    var s = e.target.closest ? e.target.closest('.sent') : null;
+    if (!s) return;
+    speakSentence(s);
+  });
+
+  readerRate.addEventListener('change', function () {
+    ENG.store.set('eng_reader_rate', Number(this.value) || 0.9);
+  });
+
+  /* voices */
+  function fillVoices() {
+    var wanted = readerVoice.value || ENG.TTS.voiceURI || '';
+    var list = ENG.TTS.englishVoices();
+    var html = '<option value="">تلقائي</option>';
+    list.forEach(function (v) {
+      html += '<option value="' + ENG.esc(v.voiceURI) + '">' + ENG.esc(v.name || v.voiceURI) + ' (' + ENG.esc(v.lang || '') + ')</option>';
+    });
+    readerVoice.innerHTML = html;
+    var has = list.some(function (v) { return v.voiceURI === wanted; });
+    readerVoice.value = has ? wanted : '';
+    voiceBadge.classList.toggle('hidden', list.length > 0);
+  }
+
+  readerVoice.addEventListener('change', function () {
+    ENG.TTS.setVoice(this.value || '');
+  });
+
+  /* ================= DICTATION ================= */
+  function customSentences() {
+    if (readerSentences.length) return readerSentences.slice();
+    var txt = ENG.store.get('eng_reader_text', '');
+    var out = [];
+    String(txt || '').split(/\n+/).forEach(function (p) {
+      ENG.splitSentences(p).forEach(function (s) { if (s) out.push(s); });
+    });
+    return out;
+  }
+
+  function buildBanks() {
+    var daily = [], dlg = [], stories = [];
+
+    (PHRASES.categories || []).forEach(function (c) {
+      (c.items || []).forEach(function (it) { if (it && it.en) daily.push(it.en); });
+    });
+
+    (PHRASES.dialogues || []).forEach(function (d) {
+      (d.lines || []).forEach(function (l) { if (l && l.en) dlg.push(l.en); });
+    });
+
+    STORIES.forEach(function (st) {
+      (st.paragraphs || []).forEach(function (p) {
+        ENG.splitSentences(p).forEach(function (s) { if (s) stories.push(s); });
+      });
+    });
+
+    banks = {
+      daily: { label: 'جمل يومية', items: uniq(daily) },
+      dialogues: { label: 'حوارات', items: uniq(dlg) },
+      stories: { label: 'قصص', items: uniq(stories) },
+      custom: { label: 'نصي', items: uniq(customSentences()) }
+    };
+  }
+
+  function updateDictCount() {
+    var b = banks[activeBank] || { label: '—', items: [] };
+    dictCount.textContent = 'الجملة ' + Math.max(dictNo, 1) + ' · من بنك: ' + b.label + ' (' + b.items.length + ')';
+  }
+
+  function pickSentence() {
+    if (activeBank === 'custom') banks.custom.items = uniq(customSentences());
+    var b = banks[activeBank];
+    var items = (b && b.items) || [];
+
+    ENG.TTS.stop();
+    dictDiff.innerHTML = '';
+    dictResult.className = 'dict-result hidden';
+    dictResult.textContent = '';
+    dictAnswer.className = 'dict-answer hidden';
+    dictAnswer.innerHTML = '';
+    dictInput.value = '';
+    dictChecked = false;
+    btnDictCheck.disabled = false;
+    dictScore.textContent = '⏳ اسمع الجملة، اكتبها، وبعدين اضغط «صحّح»';
+
+    if (!items.length) {
+      currentSentence = '';
+      dictCount.textContent = 'مفيش جمل في البنك ده';
+      return;
+    }
+
+    var idx = Math.floor(Math.random() * items.length);
+    if (items.length > 1 && idx === lastIndex) idx = (idx + 1) % items.length;
+    lastIndex = idx;
+    currentSentence = items[idx];
+    dictNo++;
+    updateDictCount();
+  }
+
+  function setBank(id) {
+    if (id === 'custom') {
+      var cs = uniq(customSentences());
+      if (!cs.length) {
+        ENG.toast('اكتب أو الصق نص في تبويب «القارئ» الأول');
+        return;
+      }
+      banks.custom.items = cs;
+    }
+    activeBank = id;
+    lastIndex = -1;
+    $$('#dictBanks .chip').forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-bank') === id);
+    });
+    pickSentence();
+  }
+
+  function dictPlay(r, btn) {
+    if (!currentSentence) { ENG.toast('اختار جملة الأول'); return; }
+    if (!ENG.TTS.supported) { ENG.toast('النطق مش متاح على المتصفح ده'); return; }
+    stopReader();
+    ENG.speakButton(btn, currentSentence, { rate: r, voiceURI: getVoiceURI() });
+  }
+
+  function getStat() {
+    var s = ENG.store.get('eng_dict_stat', { total: 0, correct: 0 }) || {};
+    return { total: Number(s.total) || 0, correct: Number(s.correct) || 0 };
+  }
+
+  function renderStats() {
+    var s = getStat();
+    if (!s.total) {
+      dictStats.innerHTML = '<span class="pill">لسه ما حلّيتش ولا جملة</span>';
+      return;
+    }
+    var pct = Math.round(s.correct / s.total * 100);
+    dictStats.innerHTML = '<span class="pill">✅ صح: <b>' + s.correct + '</b> من ' + s.total + ' ' + sentWord(s.total) + '</span>' +
+      '<span class="pill">🎯 الدقة: <b>' + pct + '%</b></span>';
+  }
+
+  function showAnswer() {
+    if (!currentSentence) return;
+    dictAnswer.innerHTML = '<span class="lbl">الإجابة الصحيحة:</span><b dir="ltr" lang="en">' + ENG.esc(currentSentence) + '</b>';
+    dictAnswer.classList.remove('hidden');
+    if (!dictChecked && !dictDiff.innerHTML.trim()) {
+      dictDiff.innerHTML = ENG.renderDiff(ENG.diffText(currentSentence, currentSentence).ops);
+    }
+  }
+
+  function doCheck() {
+    if (dictChecked) return;
+    if (!currentSentence) { ENG.toast('اختار جملة الأول'); return; }
+
+    var val = dictInput.value.trim();
+    if (!val) { ENG.toast('اكتب اللي سمعته الأول'); return; }
+
+    ENG.TTS.stop();
+    var res = ENG.diffText(currentSentence, val);
+
+    dictDiff.innerHTML = ENG.renderDiff(res.ops);
+    dictResult.classList.remove('hidden');
+
+    if (res.perfect) {
+      dictResult.className = 'dict-result ok';
+      dictResult.textContent = '✅ ممتاز! كتبتها كلها صح (100%)';
+      dictAnswer.className = 'dict-answer hidden';
+      dictAnswer.innerHTML = '';
+      dictScore.textContent = '✅ الجملة دي صح 100% — جرّب الجملة اللي بعدها';
+    } else {
+      dictResult.className = 'dict-result no';
+      dictResult.textContent = '📝 دقة الكتابة: ' + res.accuracy + '% — بص على الكلمات المعلّمة';
+      dictAnswer.innerHTML = '<span class="lbl">الإجابة الصحيحة:</span><b dir="ltr" lang="en">' + ENG.esc(currentSentence) + '</b>';
+      dictAnswer.classList.remove('hidden');
+      dictScore.textContent = '📝 الجملة دي دقتها ' + res.accuracy + '% — جرّب تسمعها تاني ببطء';
+    }
+
+    dictChecked = true;
+    btnDictCheck.disabled = true;
+
+    var st = getStat();
+    st.total += 1;
+    if (res.perfect) st.correct += 1;
+    ENG.store.set('eng_dict_stat', st);
+    renderStats();
+  }
+
+  /* dictation events */
+  $$('#dictBanks .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () { setBank(this.getAttribute('data-bank')); });
+  });
+
+  btnDictPlay.addEventListener('click', function () { dictPlay(0.9, this); });
+  btnDictSlow.addEventListener('click', function () { dictPlay(0.6, this); });
+  btnDictCheck.addEventListener('click', doCheck);
+  btnDictReveal.addEventListener('click', showAnswer);
+  btnDictNext.addEventListener('click', pickSentence);
+
+  dictInput.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      doCheck();
+    }
+  });
+
+  /* ================= MY WORDS ================= */
+  function updateWordsCount() {
+    var n = (ENG.getMyWords() || []).length;
+    tabBtnWords.textContent = '⭐ كلماتي (' + n + ')';
+  }
+
+  function renderWords() {
+    var list = ENG.getMyWords() || [];
+    if (!list.length) {
+      wordsList.innerHTML = '<div class="empty-state">لسه ما ضفتش كلمات… افتح «القارئ» أو أي قصة، اضغط على كلمة صعبة، وبعدين اضغط «أضف لكلماتي» ⭐</div>';
+      return;
+    }
+
+    var html = '';
+    list.forEach(function (item, i) {
+      var w = String(item.w || '');
+      html += '<div class="myword">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="en" dir="ltr" lang="en">' + ENG.esc(w) + '</div>' +
+          '<div class="ar">' + ENG.esc(item.mean || '') + '</div>' +
+          (item.ex ? '<div class="ar ex" dir="ltr" lang="en">' + ENG.esc(item.ex) + '</div>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex:none">' +
+          '<button class="speak-btn" type="button" data-i="' + i + '" data-act="say" title="اسمع النطق" aria-label="اسمع نطق ' + ENG.esc(w) + '">🔊</button>' +
+          '<button class="btn xs ghost" type="button" data-i="' + i + '" data-act="del" title="امسح الكلمة" aria-label="امسح ' + ENG.esc(w) + '">🗑</button>' +
+        '</div>' +
+      '</div>';
+    });
+    wordsList.innerHTML = html;
+  }
+
+  wordsList.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn) return;
+
+    var list = ENG.getMyWords() || [];
+    var item = list[Number(btn.getAttribute('data-i'))];
+    if (!item) return;
+
+    if (btn.getAttribute('data-act') === 'say') {
+      ENG.speakButton(btn, item.w, { rate: 0.88 });
+      return;
+    }
+
+    var key = String(item.w || '').toLowerCase().trim();
+    var next = list.filter(function (x) { return String(x.w || '').toLowerCase().trim() !== key; });
+    ENG.store.set('eng_mywords', next);
+    document.dispatchEvent(new CustomEvent('eng:mywords'));
+    ENG.toast('اتمسحت الكلمة');
+  });
+
+  document.addEventListener('eng:mywords', function () {
+    updateWordsCount();
+    renderWords();
+  });
+
+  /* ================= TABS ================= */
+  function showTab(name) {
+    stopReader();
+    ENG.TTS.stop();
+
+    Object.keys(tabPanels).forEach(function (k) {
+      var on = k === name;
+      tabPanels[k].classList.toggle('hidden', !on);
+      var b = tabButtons[k];
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    if (name === 'dictation' && !currentSentence) pickSentence();
+    if (name === 'words') renderWords();
+  }
+
+  tabBtnReader.addEventListener('click', function () { showTab('reader'); });
+  tabBtnDictation.addEventListener('click', function () { showTab('dictation'); });
+  tabBtnWords.addEventListener('click', function () { showTab('words'); });
+
+  /* ================= BOOT ================= */
+  // samples
+  var optStories = $('#optStories'), optDialogues = $('#optDialogues');
+  STORIES.forEach(function (st) {
+    var o = document.createElement('option');
+    o.value = 'story:' + st.id;
+    o.textContent = (st.icon ? st.icon + ' ' : '') + st.titleAr + ' — ' + st.titleEn;
+    optStories.appendChild(o);
+  });
+  (PHRASES.dialogues || []).forEach(function (d) {
+    var o = document.createElement('option');
+    o.value = 'dialogue:' + d.id;
+    o.textContent = (d.icon ? d.icon + ' ' : '') + d.titleAr + ' — ' + d.titleEn;
+    optDialogues.appendChild(o);
+  });
+
+  // rate from store
+  var savedRate = Number(ENG.store.get('eng_reader_rate', 0.9));
+  if (!isFinite(savedRate) || savedRate <= 0) savedRate = 0.9;
+  readerRate.value = String(savedRate);
+  if (!readerRate.value) readerRate.value = '0.9';
+
+  // voices
+  fillVoices();
+  document.addEventListener('eng:voices', fillVoices);
+
+  // banks + dictation counter
+  buildBanks();
+  renderStats();
+  pickSentence();
+
+  // words
+  updateWordsCount();
+  renderWords();
+
+  // saved reader text
+  var savedText = ENG.store.get('eng_reader_text', '');
+  if (typeof savedText === 'string' && savedText.trim()) {
+    readerInput.value = savedText;
+    loadText(savedText, { silent: true });
+  }
+
+  // stop speech when leaving
+  window.addEventListener('pagehide', function () { ENG.TTS.stop(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ENG.TTS.stop(); });
+});
+</script>
+</body>
+</html>

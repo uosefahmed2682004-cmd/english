@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a14">
+<title>قصص قصيرة B1 | إنجليزي عام — المستوى المتوسط</title>
+<meta name="description" content="6 قصص قصيرة أصلية بمستوى متوسط B1: اضغط على أي كلمة تعرف معناها، اسمع القصة، وبعدين حل أسئلة الفهم وتمارين المفردات.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي عام">
+<link rel="stylesheet" href="css/app.css">
+<script src="data/dictionary.js" defer></script>
+<script src="data/stories.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" title="إنجليزي عام — المستوى المتوسط">
+      <span class="brand-mark" dir="ltr" style="font-weight:900;font-size:1.05rem;letter-spacing:-1px;color:#a7f3d0">Aa</span>
+      <span class="brand-text">
+        <strong>إنجليزي <em>عام</em></strong>
+        <small>المستوى المتوسط B1 · تعلّم كل يوم</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a class="nav-link" href="./">🏠 الرئيسية</a>
+      <a class="nav-link active" href="stories.html">📖 قصص</a>
+      <a class="nav-link" href="phrases.html">💬 جمل ومحادثات</a>
+      <a class="nav-link" href="reader.html">🎧 قارئ وإملاء</a>
+      <a class="nav-link pdf" href="./#pdfs">📄 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ===== قائمة القصص ===== -->
+    <section id="listView">
+      <div class="hero" style="padding-bottom:6px">
+        <span class="eyebrow"><i></i> قصص قصيرة · مستوى متوسط B1</span>
+        <h1>📖 قصص قصيرة <em>تتعلّم منها</em></h1>
+        <p>كل قصة حوالي 250 كلمة، فيها موقف من الحياة اليومية وكلمات مفيدة. اضغط على أي كلمة صعبة (أو أي كلمة أصلًا) يظهر معناها فورًا، اسمع القصة، وبعدين حلّ الأسئلة وتمرين الكلمات.</p>
+        <div class="stats">
+          <span class="pill">📖 <b>6</b> قصص</span>
+          <span class="pill">⏱️ <b>3</b> دقايق للقصة</span>
+          <span class="pill">📝 <b>10</b> أسئلة بعد كل قصة</span>
+        </div>
+      </div>
+      <div class="grid" id="storyList" style="padding-top:20px"></div>
+      <div class="note">
+        <span>💡</span>
+        <div><b>طريقة الاستفادة:</b> اقرأ القصة مرة من غير ما تدوس على كلمات كتير وحاول تفهم من السياق. بعدين ارجع للكلمات الصفراء والكلمات اللي مش عارفها، وبعدين جاوب على الأسئلة. لو غلطت في سؤال اقرأ الشرح وفكّر ليه.</div>
+      </div>
+      <div style="text-align:center;margin:22px 0 4px">
+        <a class="btn primary" href="phrases.html">💬 بعد القصص: جرّب الجمل والمحادثات</a>
+      </div>
+    </section>
+
+    <!-- ===== قراءة قصة ===== -->
+    <section id="readerView" class="reader-view hidden">
+      <div class="reader-top">
+        <button class="btn sm" id="backToList">⬅️ رجوع لكل القصص</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm ghost" id="prevStory">◀ القصة السابقة</button>
+          <button class="btn sm ghost" id="nextStory">القصة التالية ▶</button>
+        </div>
+      </div>
+
+      <article class="story-panel">
+        <div class="story-head">
+          <div>
+            <h2 id="stTitleAr"></h2>
+            <div class="story-title-en" id="stTitleEn"></div>
+          </div>
+          <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge green" id="stLevel">B1</span>
+            <span class="badge" id="stMins">⏱️ 3 دقائق</span>
+            <span class="badge gold" id="stWords">~250 كلمة</span>
+          </div>
+        </div>
+        <p class="story-intro" id="stIntro"></p>
+
+        <div class="story-toolbar">
+          <button class="btn primary sm" id="btnPlayStory">🔊 اسمع القصة كلها</button>
+          <button class="btn sm" id="btnStopStory">⏹️ إيقاف الصوت</button>
+          <span class="badge">💡 اضغط على أي كلمة تشوف معناها</span>
+        </div>
+
+        <div class="passage" id="storyText" data-glossary-scope></div>
+
+        <div class="quiz-box">
+          <h3>📌 كلمات مهمة في القصة</h3>
+          <p class="hint">الكلمات دي مظللة بالأصفر في القصة. اضغط على أي كلمة فيهم تسمع نطقها وتشوف معناها، والكلمات دي كلها هتلاقيها كمان في كلماتي.</p>
+          <div class="gloss-grid" id="glossGrid"></div>
+        </div>
+
+        <div class="quiz-box" id="comprehensionBox">
+          <h3>✅ أسئلة الفهم</h3>
+          <p class="hint">جاوب على الأسئلة دي من غير ما تبص على القصة تاني لو تقدر. الاختيارات بتتغير ترتيبها كل مرة.</p>
+          <div class="quiz-progress"><i id="qzBar"></i></div>
+          <div class="quiz-score" id="qzScore">جاوبت 0 من 5</div>
+          <div id="qzList"></div>
+        </div>
+
+        <div class="quiz-box" id="vocabBox">
+          <h3>🔤 تمرين الكلمات</h3>
+          <p class="hint">اختار الكلمة المناسبة لملء الفراغ في كل جملة.</p>
+          <div class="quiz-progress"><i id="vxBar"></i></div>
+          <div class="quiz-score" id="vxScore">جاوبت 0 من 5</div>
+          <div id="vxList"></div>
+        </div>
+      </article>
+
+      <div class="note blue">
+        <span>🎧</span>
+        <div>النطق بيستخدم صوت الجهاز. لو مش سامع صوت، اتأكد إن صوت الموبايل مفتوح وإن المتصفح مسموح له بالصوت.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© إنجليزي عام B1 — قصص، جمل، حوارات، وقارئ وإملاء</div>
+    <div class="footer-links">
+      <a href="./">🏠 الرئيسية</a>
+      <a href="phrases.html">💬 جمل ومحادثات</a>
+      <a href="reader.html">🎧 قارئ وإملاء</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var STORIES = window.ENG_STORIES || [];
+  var $ = ENG.$, $$ = ENG.$$;
+  var listView = $('#listView'), readerView = $('#readerView'), listEl = $('#storyList');
+  var current = null;
+  var storySentences = [];
+  var ttsActive = false;
+
+  /* ---------- helpers ---------- */
+  function getReadMap() { return ENG.store.get('eng_story_read', {}); }
+  function markRead(id) { var m = getReadMap(); m[id] = true; ENG.store.set('eng_story_read', m); }
+  function getScores() { return ENG.store.get('eng_story_scores', {}); }
+
+  /* ---------- list ---------- */
+  function renderList() {
+    var read = getReadMap(), scores = getScores();
+    listEl.innerHTML = '';
+    STORIES.forEach(function (st, idx) {
+      var words = st.paragraphs.join(' ').trim().split(/\s+/).length;
+      var sc = scores[st.id];
+      var a = document.createElement('a');
+      a.className = 'card link story-card';
+      a.href = '#story-' + st.id;
+      a.style.setProperty('--accent', ['#34d399', '#38bdf8', '#a78bfa', '#f472b6', '#fbbf24', '#fb7185'][idx % 6]);
+      a.innerHTML =
+        '<div class="card-head">' +
+          '<div class="card-icon">' + st.icon + '</div>' +
+          '<div class="card-title">' +
+            '<h3>' + ENG.esc(st.titleAr) + '</h3>' +
+            '<small dir="ltr" style="display:inline-block">' + ENG.esc(st.titleEn) + '</small>' +
+          '</div>' +
+        '</div>' +
+        '<p>' + ENG.esc(st.introAr) + '</p>' +
+        '<div class="card-foot">' +
+          '<span class="badge green">B1</span>' +
+          '<span class="badge">⏱️ ' + st.minutes + ' دقايق</span>' +
+          '<span class="badge">📝 ~' + words + ' كلمة</span>' +
+          (read[st.id] ? '<span class="badge green">✅ قريتها</span>' : '') +
+          (sc && sc.total ? '<span class="badge gold">🎯 ' + sc.correct + '/' + sc.total + '</span>' : '') +
+        '</div>' +
+        '<div class="card-actions"><span class="btn primary">📖 اقرأ القصة</span></div>';
+      a.addEventListener('click', function (e) { e.preventDefault(); openStory(idx, true); });
+      listEl.appendChild(a);
+    });
+  }
+
+  /* ---------- MCQ builder ---------- */
+  function buildMcq(container, items, opts) {
+    container.innerHTML = '';
+    var total = items.length, answered = 0, correct = 0;
+    var bar = opts.bar, scoreEl = opts.scoreEl;
+    function update() {
+      if (bar) bar.style.width = Math.round(answered / total * 100) + '%';
+      if (scoreEl) scoreEl.textContent = 'جاوبت ' + answered + ' من ' + total + (answered === total ? ' — نتيجتك: ' + correct + '/' + total + ' (' + Math.round(correct / total * 100) + '%)' : '');
+    }
+    update();
+    items.forEach(function (item, qi) {
+      var wrap = document.createElement('div');
+      wrap.className = 'q-item';
+      var qt = item.q || item.s || '';
+      var q = document.createElement('div');
+      q.className = 'q-title' + (/[\u0600-\u06FF]/.test(qt) ? ' ar' : '');
+      q.innerHTML = '<span class="q-num">' + (qi + 1) + '</span>' + ENG.esc(qt).replace(/___/g, '<span style="color:#fbbf24">___</span>');
+      wrap.appendChild(q);
+      // scramble options, keep mapping
+      var arr = item.options.map(function (txt, i) { return { txt: txt, ok: i === item.a }; });
+      arr = ENG.shuffle(arr);
+      var grid = document.createElement('div');
+      grid.className = 'opts';
+      grid.setAttribute('role', 'group');
+      var btns = [];
+      var fb = document.createElement('div');
+      fb.className = 'feedback hidden';
+      arr.forEach(function (o, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt ltr';
+        b.innerHTML = '<span class="key">' + 'ABCD'[oi] + '</span><span>' + ENG.esc(o.txt) + '</span>';
+        b.addEventListener('click', function () {
+          if (wrap.dataset.done) return;
+          wrap.dataset.done = '1';
+          btns.forEach(function (x) { x.classList.add('locked'); if (x._ok) x.classList.add('correct'); });
+          if (o.ok) {
+            correct++;
+            b.classList.add('correct');
+            fb.className = 'feedback ok';
+            fb.textContent = '✅ إجابة صحيحة! ' + (item.why || '');
+          } else {
+            b.classList.add('wrong');
+            fb.className = 'feedback no';
+            fb.textContent = '❌ إجابة غلط — الصح: ' + item.options[item.a] + '. ' + (item.why || '');
+          }
+          answered++;
+          update();
+          if (answered === total && opts.onDone) opts.onDone(correct, total);
+        });
+        b._ok = o.ok;
+        btns.push(b);
+        grid.appendChild(b);
+      });
+      wrap.appendChild(grid);
+      wrap.appendChild(fb);
+      container.appendChild(wrap);
+    });
+  }
+
+  /* ---------- open story ---------- */
+  function openStory(idx, pushHash) {
+    idx = ((idx % STORIES.length) + STORIES.length) % STORIES.length;
+    if (STORIES.length === 0) return;
+    ENG.TTS.stop(); ttsActive = false;
+    current = STORIES[idx];
+    current._index = idx;
+    markRead(current.id);
+
+    $('#stTitleAr').textContent = current.titleAr;
+    $('#stTitleEn').textContent = current.titleEn;
+    $('#stLevel').textContent = current.level || 'B1';
+    $('#stMins').textContent = '⏱️ ' + current.minutes + ' دقائق';
+    var words = current.paragraphs.join(' ').trim().split(/\s+/).length;
+    $('#stWords').textContent = '~' + words + ' كلمة';
+    $('#stIntro').textContent = current.introAr;
+
+    var gmap = ENG.makeGlossaryMap(current);
+    var passage = $('#storyText');
+    passage._glossaryMap = gmap;
+    storySentences = [];
+    var html = '';
+    current.paragraphs.forEach(function (p) {
+      var sents = ENG.splitSentences(p);
+      var parts = sents.map(function (s, si) {
+        var idxS = storySentences.length;
+        storySentences.push(s);
+        return '<span class="sent" data-sent="' + idxS + '">' + ENG.renderEnglish(s, { glossaryMap: gmap }) + '</span>';
+      });
+      html += '<p>' + parts.join(' ') + '</p>';
+    });
+    passage.innerHTML = html;
+
+    // glossary cards
+    var gg = $('#glossGrid');
+    gg.innerHTML = '';
+    (current.glossary || []).forEach(function (g) {
+      var d = document.createElement('div');
+      d.className = 'gloss-item';
+      d.innerHTML =
+        '<div class="gloss-head">' +
+          '<span class="gloss-w" dir="ltr">' + ENG.esc(g.w) + '</span>' +
+          '<span class="badge" dir="ltr">' + ENG.esc(g.pos || '') + '</span>' +
+          '<button class="speak-btn" type="button" title="اسمع النطق" aria-label="اسمع ' + ENG.esc(g.w) + '">🔊</button>' +
+        '</div>' +
+        '<div class="gloss-ar">' + ENG.esc(g.ar) + '</div>' +
+        '<div class="gloss-ex" dir="ltr">' + ENG.esc(g.ex || '') + '</div>';
+      d.querySelector('.speak-btn').addEventListener('click', function () { ENG.speakButton(this, g.w, { rate: 0.88 }); });
+      gg.appendChild(d);
+    });
+
+    // quizzes
+    buildMcq($('#qzList'), current.quiz || [], {
+      bar: $('#qzBar'), scoreEl: $('#qzScore'),
+      onDone: function (c, t) {
+        var scores = getScores();
+        var prev = scores[current.id];
+        if (!prev || c > prev.correct || (c === prev.correct && t > prev.total)) {
+          scores[current.id] = { correct: c, total: t, date: new Date().toLocaleDateString('ar-EG') };
+        }
+        ENG.store.set('eng_story_scores', scores);
+      }
+    });
+    buildMcq($('#vxList'), current.vocabEx || [], { bar: $('#vxBar'), scoreEl: $('#vxScore') });
+
+    listView.classList.add('hidden');
+    readerView.classList.remove('hidden');
+    if (pushHash) { try { history.replaceState(null, '', '#story-' + current.id); } catch (e) { location.hash = 'story-' + current.id; } }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showList() {
+    ENG.TTS.stop(); ttsActive = false;
+    readerView.classList.add('hidden');
+    listView.classList.remove('hidden');
+    renderList();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- TTS for story ---------- */
+  function stopStoryTts() {
+    ENG.TTS.stop(); ttsActive = false;
+    $$('#storyText .sent').forEach(function (s) { s.classList.remove('reading'); });
+    var btn = $('#btnPlayStory');
+    btn.textContent = '🔊 اسمع القصة كلها'; btn.classList.remove('active');
+  }
+  $('#btnPlayStory').addEventListener('click', function () {
+    if (ttsActive) { stopStoryTts(); return; }
+    if (!ENG.TTS.supported) { ENG.toast('النطق مش متاح على المتصفح ده'); return; }
+    ttsActive = true;
+    var btn = this; btn.textContent = '⏹️ إيقاف القراءة'; btn.classList.add('active');
+    ENG.TTS.speakQueue(storySentences, {
+      rate: 0.95,
+      onItem: function (i) {
+        $$('#storyText .sent').forEach(function (s) { s.classList.remove('reading'); if (i >= 0 && Number(s.dataset.sent) < i) s.classList.add('done'); });
+        if (i < 0) return;
+        var el = document.querySelector('#storyText .sent[data-sent="' + i + '"]');
+        if (el) { el.classList.add('reading'); try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } }
+      },
+      onDone: function () {
+        $$('#storyText .sent').forEach(function (s) { s.classList.remove('reading'); });
+        ttsActive = false; btn.textContent = '🔊 اسمع القصة كلها'; btn.classList.remove('active');
+      },
+      onUnsupported: function () { ENG.toast('النطق مش متاح على المتصفح ده'); }
+    });
+  });
+  $('#btnStopStory').addEventListener('click', stopStoryTts);
+
+  /* ---------- nav ---------- */
+  $('#backToList').addEventListener('click', showList);
+  $('#prevStory').addEventListener('click', function () { if (current) openStory(current._index - 1, true); });
+  $('#nextStory').addEventListener('click', function () { if (current) openStory(current._index + 1, true); });
+
+  // stop speech when leaving the page
+  window.addEventListener('pagehide', function () { ENG.TTS.stop(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ENG.TTS.stop(); });
+
+  /* ---------- boot ---------- */
+  renderList();
+  var h = location.hash || '';
+  var m = h.match(/^#story-([a-z0-9-]+)$/i);
+  if (m) {
+    var idx = STORIES.findIndex(function (s) { return s.id === m[1].toLowerCase(); });
+    if (idx >= 0) openStory(idx, false);
+  }
+});
+</script>
+</body>
+</html>
